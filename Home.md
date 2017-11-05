@@ -59,7 +59,7 @@ Flow diagram goes here.
 
 ## `TokenizedCardRequest`
 
-The payment handler can be specified using the same syntax as `EncryptedCard`. __There are NO additional data element requirements for this payment method__
+The payment handler can be specified using similar syntax as `EncryptedCard`. __There is only one additional data element requirement for this payment method__
 
  Please see [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/).
 
@@ -67,14 +67,15 @@ The payment handler can be specified using the same syntax as `EncryptedCard`. _
 dictionary TokenizedCardRequest{
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
+    required PaymentCurrencyAmount     currencyAmount; // Amount and currency required by most TSPs for generating dynamic data       
     optional DOMString                 keyProviderURL; //Defined in Encrypted Card
 };
 ```
 __Changes of note__
 
 * `keyProviderURL` is optional in `tokenized-card`. _This may change to be `required`_.
-* This payment method depends on the required `currency` and `value` items from the __required__ [`PaymentCurrencyAmount`](https://www.w3.org/TR/payment-request/#dom-paymentcurrencyamount) element of the __required__ [PaymentItem](https://www.w3.org/TR/payment-request/#dom-paymentitem) element of the __required__ [PaymentDetailsInit](https://www.w3.org/TR/payment-request/#dom-paymentdetailsinit) element of the [PaymentRequest's](https://www.w3.org/TR/payment-request/#paymentrequest-interface) constructor.
-* If any of these `required` elements ever become optional - we will have to rework this spec.
+* [PaymentCurrencyAmount](https://www.w3.org/TR/payment-request/#dom-paymentcurrencyamount) in this request is in addition to whatever is provided in the PaymentRequest's constructor.
+
 
 
 
@@ -124,18 +125,26 @@ dictionary EncryptedTokenizedCard{
 
 ### Example
 
-```webidl
-var supportedInstruments = [
-  {
-    supportedMethods: ['tokenized-card']
-    data: {
-      supportedNetworks: ['mastercard', 'visa', 'amex', 'discover'],
-      supportedTypes: ['credit', 'debit'],
-      amount : 250.00,
-      currency : 'USD,
-      merchantPublicKey : 'https://merchant.com/publickey'
-    }
-  },
-  ...,
-];
+```Javascript
+const currencyAmount = {
+  currency: 'USD',
+  value: 250.00
+};
+
+const methodData = [{
+  supportedMethods: ["tokenized-card"],
+  data: {
+    supportedNetworks: ['mastercard','visa, 'amex', 'discover', 'jcb','unionpay'],
+    supportedTypes: ['credit','debit'],
+    keyProviderURL: 'https://pspKeyProvider.com/tokenizedCardPublicKey',
+    currencyAmount: currencyAmount
+  }
+}];
+
+const details = ...
+
+new PaymentRequest(methodData, details);
+
+
+
 ```
