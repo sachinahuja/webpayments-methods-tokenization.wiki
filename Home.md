@@ -1,4 +1,4 @@
-# Network Token Payment Handler
+# Tokenized Card Payment Handler
 
 ## Overview
 
@@ -51,7 +51,7 @@ Discussions on key-providers for tokenized payment credentials are still underwa
 
 ### Checkout with registered Payment handler
 
-Flow diagram goes here.
+[[images/tokenizedCardCheckout.png]]
 
 
 
