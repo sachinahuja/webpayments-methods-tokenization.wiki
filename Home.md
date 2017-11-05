@@ -73,7 +73,10 @@ dictionary TokenizedCardRequest{
 __Changes of note__
 
 * `keyProviderURL` is optional in `tokenized-card`. _This may change to be `required`_.
-* Additionally, `amount` and `currency` become `required` parameters in the payment request.
+* This payment method depends on the required `currency` and `value` items from the __required__ [`PaymentCurrencyAmount`](https://www.w3.org/TR/payment-request/#dom-paymentcurrencyamount) element of the __required__ [PaymentItem](https://www.w3.org/TR/payment-request/#dom-paymentitem) element of the __required__ [PaymentDetailsInit](https://www.w3.org/TR/payment-request/#dom-paymentdetailsinit) element of the [PaymentRequest's](https://www.w3.org/TR/payment-request/#paymentrequest-interface) constructor.
+* If any of these `required` elements ever become optional - we will have to rework this spec.
+
+
 
 ## `TokenizedCardResponse`
 
