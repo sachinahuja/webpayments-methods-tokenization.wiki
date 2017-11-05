@@ -48,15 +48,6 @@ Discussions on key-providers for tokenized payment credentials are still underwa
 > This construct is still under discussion and may evolve to be materially different from what is presented above.
 
 
-
-### Checkout with registered Payment handler
-
-[[images/tokenizedCardCheckout.png]]
-
-
-
-
-
 ## `TokenizedCardRequest`
 
 The payment handler can be specified using similar syntax as `EncryptedCard`. __There is only one additional data element requirement for this payment method__
@@ -148,3 +139,7 @@ new PaymentRequest(methodData, details);
 
 
 ```
+
+### Flow: Checkout with Registered Payment Handler
+
+[[images/tokenizedCardCheckout.png]]
